@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DSF Viewer</title>
+    <link rel="stylesheet" href="src/styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div>
+        <span class="eyebrow">DSF Converter</span>
+        <h1>Podgląd i konwersja DSF</h1>
+      </div>
+      <div class="header-actions">
+        <span id="status" class="status" data-mode="idle">Oczekuje na plik</span>
+        <label class="file-button">
+          <input id="fileInput" type="file" accept=".dsf,application/octet-stream" />
+          Wybierz plik
+        </label>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section
+        id="dropZone"
+        class="drop-zone"
+        role="button"
+        tabindex="0"
+        aria-label="Wybierz albo upuść plik DSF"
+      >
+        <span class="drop-icon" aria-hidden="true"></span>
+        <strong>Upuść plik DSF</strong>
+        <small>albo wybierz go z dysku</small>
+      </section>
+
+      <section id="workspace" class="workspace" hidden>
+        <aside class="sidebar" aria-label="Informacje o pliku">
+          <div id="summaryGrid" class="summary-grid"></div>
+          <div id="warningBox" class="warning-box" hidden></div>
+          <div class="side-heading">
+            <h2>Strumienie</h2>
+          </div>
+          <div id="streamList" class="stream-list"></div>
+        </aside>
+
+        <section class="viewer" aria-label="Podgląd pliku">
+          <nav class="tabs" aria-label="Widoki">
+            <button type="button" data-tab="preview" class="is-active" aria-selected="true">Podgląd</button>
+            <button type="button" data-tab="render" aria-selected="false">Render</button>
+            <button type="button" data-tab="streams" aria-selected="false">Struktura</button>
+            <button type="button" data-tab="text" aria-selected="false">Tekst</button>
+            <button type="button" data-tab="hex" aria-selected="false">Hex</button>
+            <button type="button" data-tab="export" aria-selected="false">Eksport</button>
+          </nav>
+
+          <div id="panel-preview" class="panel"></div>
+          <div id="panel-render" class="panel" hidden></div>
+          <div id="panel-streams" class="panel" hidden></div>
+          <div id="panel-text" class="panel" hidden></div>
+          <div id="panel-hex" class="panel" hidden></div>
+          <div id="panel-export" class="panel export-panel" hidden>
+            <div class="section-heading">
+              <h2>Eksport</h2>
+              <span>DOCX, JSON, TXT, CSV i BIN</span>
+            </div>
+            <p class="export-summary"></p>
+            <div class="export-grid">
+              <button id="exportDocx" type="button" disabled>
+                <span class="button-icon word" aria-hidden="true"></span>
+                DOCX Worda
+              </button>
+              <button id="exportJson" type="button" disabled>
+                <span class="button-icon doc" aria-hidden="true"></span>
+                JSON struktury
+              </button>
+              <button id="exportTxt" type="button" disabled>
+                <span class="button-icon lines" aria-hidden="true"></span>
+                TXT z tekstem
+              </button>
+              <button id="exportCsv" type="button" disabled>
+                <span class="button-icon table" aria-hidden="true"></span>
+                CSV z tekstem
+              </button>
+              <button id="exportStream" type="button" disabled>
+                <span class="button-icon bin" aria-hidden="true"></span>
+                BIN strumienia
+              </button>
+            </div>
+            <p class="selected-export muted"></p>
+          </div>
+        </section>
+      </section>
+    </main>
+
+    <script src="src/dsf-parser.js"></script>
+    <script src="src/docx-exporter.js"></script>
+    <script src="src/app.js"></script>
+  </body>
+</html>
